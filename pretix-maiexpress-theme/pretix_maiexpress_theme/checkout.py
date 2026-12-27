@@ -130,4 +130,8 @@ class CheckoutViewSet(viewsets.ViewSet):
                 pay_url = eventreverse_absolute(request.event, 'presale:event.order.pay.change', kwargs={
                     'order': o.code, 'secret': o.secret,
                 })
-        return Response(dict(bank=bank, payUrl=pay_url, expiresAt=o.expires))
+        return Response(dict(bank=bank, payUrl=pay_url, expiresAt=o.expires,
+                             can_modify_answers=o.can_modify_answers, modify_deadline=o.modify_deadline,
+                             user_cancel_allowed=o.status == Order.STATUS_PENDING and o.payment_refund_sum == 0
+                             and not o.payments.filter(state__in=['confirmed', 'pending']).exists()
+                             and o.user_cancel_fee == 0 and o.user_cancel_allowed))
