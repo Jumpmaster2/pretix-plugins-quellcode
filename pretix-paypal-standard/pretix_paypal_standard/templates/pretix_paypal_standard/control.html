@@ -1,0 +1,4 @@
+{% load i18n %}
+{% include "pretix_paypal_standard/details.html" %}
+{% if data.confirmation_error %}<p class="alert alert-danger">{% trans "PayPal received the money, but the order requires manual review." %} {{ data.confirmation_error }}</p>{% endif %}
+<p>{% trans "Refunds must be made manually in the PayPal account." %}</p>

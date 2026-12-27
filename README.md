@@ -1,0 +1,35 @@
+# Quellcode der pretix-Plugins
+
+Quellcode der eigenen Plugins, die zusammen mit [pretix](https://pretix.eu/) auf
+tickets.maiexpress.de laufen.
+
+Dies ist kein offizielles Angebot von pretix und nicht von der pretix GmbH autorisiert.
+„pretix“ ist eine eingetragene Marke der pretix GmbH.
+
+| Bestandteil | Version | Quelle |
+|---|---|---|
+| pretix, unverändert | 2026.10.2 | https://github.com/pretix/pretix/tree/v2026.10.2 |
+| Mai Express Design | 1.3.0 | `pretix-maiexpress-theme/` |
+| PayPal (klassisch, ohne API) | 1.3.0 | `pretix-paypal-standard/` |
+
+## Lizenz
+
+Die Plugins stehen unter derselben Lizenz wie pretix: GNU Affero General Public License,
+Version 3, mit den zusätzlichen Bedingungen aus der Datei [LICENSE](LICENSE).
+
+Ausgenommen ist die Schrift Space Grotesk in
+`pretix-maiexpress-theme/pretix_maiexpress_theme/static/pretix_maiexpress_theme/fonts/`.
+Sie steht unter der SIL Open Font License 1.1 (`OFL-SpaceGrotesk.txt` im selben Ordner).
+
+## Installation
+
+In die Python-Umgebung von pretix installieren, danach wie bei pretix üblich migrieren,
+statische Dateien sammeln und die Dienste neu starten:
+
+```sh
+pip install ./pretix-maiexpress-theme ./pretix-paypal-standard
+python -m pretix migrate
+python -m pretix rebuild
+```
+
+Das Design wirkt nur beim Veranstalter mit dem Kürzel `maiexpress`.

@@ -1,0 +1,7 @@
+{% load i18n %}
+<dl class="dl-horizontal">
+    <dt>{% trans "Transaction ID" %}</dt><dd>{{ data.txn_id|default:"–" }}</dd>
+    <dt>{% trans "Payer email" %}</dt><dd>{{ data.payer_email|default:"–" }}</dd>
+    <dt>{% trans "PayPal status" %}</dt><dd>{{ data.payment_status|default:"–" }}</dd>
+    <dt>{% trans "Pending reason" %}</dt><dd>{{ data.pending_reason|default:"–" }}</dd>
+</dl>

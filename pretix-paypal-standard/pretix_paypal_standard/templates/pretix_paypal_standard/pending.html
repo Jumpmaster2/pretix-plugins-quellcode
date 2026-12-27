@@ -1,0 +1,9 @@
+{% load i18n %}
+<p>{% trans "We are waiting for PayPal to confirm your payment. This usually takes only a few seconds. Reload the page if nothing changes." %}</p>
+{% if data.txn_id or data.payer_email or data.payment_status or data.pending_reason %}
+<dl class="dl-horizontal">
+{% if data.txn_id %}<dt>{% trans "Transaction ID" %}</dt><dd>{{ data.txn_id }}</dd>{% endif %}
+{% if data.payer_email %}<dt>{% trans "Payer email" %}</dt><dd>{{ data.payer_email }}</dd>{% endif %}
+{% if data.payment_status %}<dt>{% trans "PayPal status" %}</dt><dd>{{ data.payment_status }}</dd>{% endif %}
+{% if data.pending_reason %}<dt>{% trans "Pending reason" %}</dt><dd>{{ data.pending_reason }}</dd>{% endif %}
+</dl>{% endif %}

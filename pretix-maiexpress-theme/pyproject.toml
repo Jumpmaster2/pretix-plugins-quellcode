@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pretix-maiexpress-theme"
+version = "1.3.0"
+description = "Design der Website maiexpress.de fuer den pretix-Shop des Organizers maiexpress"
+requires-python = ">=3.10"
+
+[project.entry-points."pretix.plugin"]
+pretix_maiexpress_theme = "pretix_maiexpress_theme"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["pretix_maiexpress_theme*"]
+
+[tool.setuptools.package-data]
+pretix_maiexpress_theme = ["static/pretix_maiexpress_theme/*", "static/pretix_maiexpress_theme/fonts/*"]

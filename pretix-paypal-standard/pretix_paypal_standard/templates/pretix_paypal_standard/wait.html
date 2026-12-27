@@ -1,0 +1,18 @@
+{% extends "pretixpresale/event/base.html" %}
+{% load i18n static money %}
+{% block title %}{% trans "Your payment is being confirmed" %}{% endblock %}
+{% block custom_header %}{{ block.super }}
+{% if elapsed < 60 %}<noscript><meta http-equiv="refresh" content="5;url=?elapsed={{ next_elapsed }}"></noscript>{% endif %}
+<link rel="stylesheet" href="{% static 'pretix_paypal_standard/wait.css' %}">
+<script defer src="{% static 'pretix_paypal_standard/wait.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="paypal-wait" role="status" aria-live="polite" id="paypal-wait" data-status-url="{{ status_url }}" data-order-url="{{ order_url }}" data-elapsed="{{ elapsed }}">
+    <h1>{% trans "Your payment is being confirmed" %}</h1>
+    <p id="paypal-spinner"{% if elapsed >= 60 %} hidden{% endif %}><span class="fa fa-spinner fa-spin fa-3x" aria-hidden="true"></span></p>
+    <p id="paypal-waiting"{% if elapsed >= 60 %} hidden{% endif %}>{% trans "Please wait a moment and do not close this page. PayPal will notify us of your payment, which usually takes only a few seconds. Your payment is only confirmed when you see the order marked as paid." %}</p>
+    <p>{% blocktrans with code=payment.order.code %}Order {{ code }}{% endblocktrans %} · {{ payment.amount|money:request.event.currency }}</p>
+    <div id="paypal-timeout"{% if elapsed < 60 %} hidden{% endif %}><p>{% trans "Confirmation is taking longer than usual. You will receive an email as soon as your payment has arrived." %}</p><a class="btn btn-primary" href="{{ order_url }}">{% trans "Go to order" %}</a></div>
+    <noscript><p>{% trans "JavaScript is disabled. You can also check your order directly." %} <a href="{{ order_url }}">{% trans "Go to order" %}</a></p></noscript>
+</div>
+{% endblock %}

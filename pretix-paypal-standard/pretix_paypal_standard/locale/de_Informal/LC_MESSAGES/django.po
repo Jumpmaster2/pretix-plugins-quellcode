@@ -1,0 +1,216 @@
+# German translations for pretix-paypal-standard.
+# Copyright (C) 2026 pretix-paypal-standard contributors
+# This file is distributed under the same license as the pretix-paypal-standard project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: pretix-paypal-standard 1.0.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-13 08:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de_Informal\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Accept payments using PayPal Payments Standard."
+msgstr "Zahlungen über PayPal Payments Standard ohne API-Zugangsdaten empfangen."
+
+msgid "Another transaction is already assigned to this payment"
+msgstr "Dieser Zahlung ist bereits eine andere Transaktion zugeordnet"
+
+msgid "Cumulative refund exceeds payment amount; manual review is required"
+msgstr ""
+"Die Summe der Erstattungen überschreitet den Zahlungsbetrag; eine manuelle Prüfung ist "
+"erforderlich"
+
+msgid "Currency does not match"
+msgstr "Die Währung stimmt nicht überein"
+
+msgid "Invalid payment amount"
+msgstr "Ungültiger Zahlungsbetrag"
+
+msgid "Invalid signed payment reference"
+msgstr "Ungültiger signierter Zahlungsbezug"
+
+msgid "Invoice does not match payment"
+msgstr "Die Rechnungsreferenz passt nicht zur Zahlung"
+
+msgid "Item name prefix"
+msgstr "Präfix für die Artikelbezeichnung"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Missing or invalid transaction ID"
+msgstr "Fehlende oder ungültige Transaktions-ID"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "PayPal (classic, without API)"
+msgstr "PayPal (klassisch, ohne API)"
+
+#, python-brace-format
+msgid "PayPal Standard IPN rejected: {reason}."
+msgstr "PayPal-Standard-IPN abgewiesen: {reason}."
+
+#, python-brace-format
+msgid "PayPal Standard reported {status} (transaction {txn_id})."
+msgstr "PayPal Standard meldet {status} (Transaktion {txn_id})."
+
+msgid "PayPal live mode is enabled, even if this event is in test mode. Real payments will be made."
+msgstr ""
+"PayPal ist im Live-Modus, auch wenn diese Veranstaltung im Testmodus ist. Es werden echte "
+"Zahlungen durchgeführt."
+
+#, python-brace-format
+msgid ""
+"PayPal received the money, but the order could not be marked as paid: {reason}. Manual review is "
+"required."
+msgstr ""
+"PayPal hat das Geld empfangen, aber die Bestellung konnte nicht als bezahlt markiert werden: "
+"{reason}. Eine manuelle Prüfung ist erforderlich."
+
+msgid "PayPal received the money, but the order requires manual review."
+msgstr "PayPal hat das Geld empfangen, aber die Bestellung muss manuell geprüft werden."
+
+msgid "PayPal receiver email address"
+msgstr "PayPal-E-Mail-Adresse des Empfängers"
+
+msgid "PayPal returned INVALID"
+msgstr "PayPal hat INVALID zurückgegeben"
+
+msgid "PayPal sandbox is enabled. No real money will be transferred."
+msgstr "Die PayPal-Sandbox ist aktiviert. Es wird kein echtes Geld übertragen."
+
+msgid "PayPal status"
+msgstr "PayPal-Status"
+
+msgid "Payer email"
+msgstr "E-Mail-Adresse des Zahlers"
+
+msgid "Payment amount does not match (including fees)"
+msgstr "Der Zahlungsbetrag stimmt nicht überein (einschließlich Gebühren)"
+
+msgid "Pending reason"
+msgstr "Grund für ausstehende Zahlung"
+
+msgid "Please configure a PayPal receiver email address."
+msgstr "Bitte konfiguriere eine PayPal-E-Mail-Adresse für den Zahlungsempfang."
+
+msgid "Receiver email does not match"
+msgstr "Die Empfänger-E-Mail-Adresse stimmt nicht überein"
+
+msgid "Refund amount does not match"
+msgstr "Der Erstattungsbetrag stimmt nicht überein"
+
+msgid "Refund parent transaction does not match"
+msgstr "Die Ursprungstransaktion der Erstattung stimmt nicht überein"
+
+msgid ""
+"Refunds must be made manually in PayPal. Payment confirmation is received by IPN; the shop must "
+"be publicly reachable."
+msgstr ""
+"Erstattungen müssen von Hand im PayPal-Konto durchgeführt werden. Die Zahlungsbestätigung erfolgt"
+" per IPN; der Shop muss öffentlich erreichbar sein."
+
+msgid "Refunds must be made manually in the PayPal account."
+msgstr "Erstattungen müssen von Hand im PayPal-Konto durchgeführt werden."
+
+msgid "Sandbox"
+msgstr "Sandbox"
+
+msgid "Sandbox IPN received in live mode"
+msgstr "Sandbox-IPN im Live-Modus empfangen"
+
+msgid "The buyer canceled the PayPal Standard payment."
+msgstr "Der Käufer hat die PayPal-Standard-Zahlung abgebrochen."
+
+msgid "This payment attempt is no longer available."
+msgstr "Dieser Zahlungsversuch ist nicht mehr verfügbar."
+
+msgid "Transaction ID"
+msgstr "Transaktions-ID"
+
+msgid "Transaction ID already belongs to another payment"
+msgstr "Die Transaktions-ID gehört bereits zu einer anderen Zahlung"
+
+msgid "Unsupported payment status"
+msgstr "Nicht unterstützter Zahlungsstatus"
+
+msgid "We are waiting for PayPal to confirm your payment. Returning to the shop does not confirm payment."
+msgstr ""
+"Wir warten auf die Bestätigung deiner Zahlung durch PayPal. Die Rückkehr zum Shop bestätigt die "
+"Zahlung nicht."
+
+msgid "Wrong payment provider"
+msgstr "Falscher Zahlungsanbieter"
+
+msgid "You canceled the PayPal payment. You can try again or choose another payment method."
+msgstr ""
+"Du hast die PayPal-Zahlung abgebrochen. Du kannst es erneut versuchen oder eine andere "
+"Zahlungsart wählen."
+
+msgid "Your payment is being confirmed"
+msgstr "Deine Zahlung wird bestätigt"
+
+msgid ""
+"Please wait a moment and do not close this page. PayPal will notify us of your payment, which "
+"usually takes only a few seconds. Your payment is only confirmed when you see the order marked as"
+" paid."
+msgstr ""
+"Bitte warte einen Moment und schließe diese Seite nicht. PayPal meldet uns deine Zahlung, das "
+"dauert meist nur wenige Sekunden. Deine Zahlung ist erst bestätigt, wenn du die Bestellung als "
+"bezahlt siehst."
+
+msgid ""
+"Confirmation is taking longer than usual. You will receive an email as soon as your payment has "
+"arrived."
+msgstr ""
+"Die Bestätigung dauert länger als üblich. Du bekommst eine E-Mail, sobald die Zahlung eingegangen"
+" ist."
+
+msgid "Go to order"
+msgstr "Zur Bestellung"
+
+msgid "JavaScript is disabled. You can also check your order directly."
+msgstr "JavaScript ist deaktiviert. Du kannst deine Bestellung auch direkt prüfen."
+
+msgid ""
+"We are waiting for PayPal to confirm your payment. This usually takes only a few seconds. Reload "
+"the page if nothing changes."
+msgstr ""
+"Wir warten auf die Bestätigung durch PayPal. Das dauert meist nur wenige Sekunden. Lade die Seite"
+" neu, falls sich nichts ändert."
+
+#, python-format
+msgid "Order %(code)s"
+msgstr "Bestellung %(code)s"
+
+msgid "After placing your order, you will be redirected to PayPal to complete your payment."
+msgstr ""
+"Nach Abschluss deiner Bestellung wirst du zu PayPal weitergeleitet, um deine Zahlung "
+"abzuschließen."
+
+
+msgid "You have chosen PayPal as your payment method. If you have completed the payment at PayPal, there is nothing else you need to do: you will shortly receive a second email with the payment confirmation and your ticket."
+msgstr "Du hast PayPal als Zahlungsart gewählt. Wenn du die Zahlung bei PayPal abgeschlossen hast, musst du nichts weiter tun: In Kürze bekommst du eine zweite E-Mail mit der Zahlungsbestätigung und deinem Ticket."
+
+msgid "Further email addresses of the same PayPal account"
+msgstr "Weitere E-Mail-Adressen desselben PayPal-Kontos"
+
+msgid "One per line. IPNs whose receiver email is one of these addresses are accepted as well (PayPal sends the primary address of the account as receiver email)."
+msgstr "Eine pro Zeile. IPNs mit einer dieser Empfängeradressen werden ebenfalls akzeptiert (PayPal sendet die primäre Kontoadresse als Empfängeradresse)."
+
+msgid "Invalid email address: %(email)s"
+msgstr "Ungültige E-Mail-Adresse: %(email)s"
