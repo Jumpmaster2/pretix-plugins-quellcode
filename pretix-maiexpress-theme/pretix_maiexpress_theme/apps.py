@@ -10,7 +10,7 @@ class MaiexpressThemeApp(PluginConfig):
     class PretixPluginMeta:
         name = 'Mai Express Design'
         author = 'Mai Express'
-        version = '1.4.1'
+        version = '1.4.2'
         category = 'CUSTOMIZATION'
         # Auf Organizer-Ebene aktiv: gilt damit fuer alle (auch kuenftige) Veranstaltungen von maiexpress.
         level = PLUGIN_LEVEL_ORGANIZER

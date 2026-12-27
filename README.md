@@ -9,7 +9,7 @@ Dies ist kein offizielles Angebot von pretix und nicht von der pretix GmbH autor
 | Bestandteil | Version | Quelle |
 |---|---|---|
 | pretix, unverändert | 2026.10.2 | https://github.com/pretix/pretix/tree/v2026.10.2 |
-| Mai Express Design | 1.4.1 | `pretix-maiexpress-theme/` |
+| Mai Express Design | 1.4.2 | `pretix-maiexpress-theme/` |
 | PayPal (klassisch, ohne API) | 1.3.0 | `pretix-paypal-standard/` |
 
 ## Lizenz

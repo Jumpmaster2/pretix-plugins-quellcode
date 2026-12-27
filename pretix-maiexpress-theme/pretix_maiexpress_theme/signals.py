@@ -2,12 +2,12 @@ from django.dispatch import receiver
 from django.templatetags.static import static
 from django.utils.html import format_html
 
-from pretix.base.signals import layout_text_variables
+from pretix.base.signals import layout_text_variables, order_placed
 from pretix.presale.signals import global_html_head
 from pretix.presale.style import register_fonts
 
 ORGANIZER = 'maiexpress'
-VERSION = '1.4.1'
+VERSION = '1.4.2'
 
 
 # Gilt fuer alle Shopseiten des Organizers maiexpress (auch Kundenkonto und Anmeldung),
@@ -136,3 +136,17 @@ def layout_variables(sender, **kwargs):
             ),
         },
     }
+
+
+# Bestellungen ueber die API (Mai-Express-App) merken sich nicht, dass die Adresse des Kundenkontos schon bestaetigt
+# ist; der Shop selbst tut das (pretix.base.services.orders). Sonst verlangt der Ticket-Download erst den Klick
+# auf den Link in der Bestellmail.
+@receiver(order_placed, dispatch_uid='maiexpress_theme_verified_customer')
+def verified_customer(sender, order=None, **kwargs):
+    customer = order.customer
+    if (
+        sender.organizer.slug == ORGANIZER and customer and customer.is_verified and not order.email_known_to_work
+        and (order.email or '').lower() == (customer.email or '').lower() != ''
+    ):
+        order.email_known_to_work = True
+        order.save(update_fields=['email_known_to_work'])
