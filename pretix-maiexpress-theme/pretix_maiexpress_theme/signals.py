@@ -2,12 +2,13 @@ from django.dispatch import receiver
 from django.templatetags.static import static
 from django.utils.html import format_html
 
+from pretix.base.models import OrderPosition
 from pretix.base.signals import layout_text_variables, order_placed
-from pretix.presale.signals import global_html_head
+from pretix.presale.signals import global_html_head, question_form_fields_overrides
 from pretix.presale.style import register_fonts
 
 ORGANIZER = 'maiexpress'
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 
 
 # Gilt fuer alle Shopseiten des Organizers maiexpress (auch Kundenkonto und Anmeldung),
@@ -150,3 +151,10 @@ def verified_customer(sender, order=None, **kwargs):
     ):
         order.email_known_to_work = True
         order.save(update_fields=['email_known_to_work'])
+
+
+@receiver(question_form_fields_overrides, dispatch_uid='maiexpress_locked_answers')
+def locked_answers(sender, position, request, **kwargs):
+    if sender.organizer.slug != ORGANIZER or not isinstance(position, OrderPosition) or position.item.admission:
+        return {}
+    return {answer.question.identifier: {'disabled': True} for answer in position.answers.select_related('question')}
