@@ -9,7 +9,7 @@ Dies ist kein offizielles Angebot von pretix und nicht von der pretix GmbH autor
 | Bestandteil | Version | Quelle |
 |---|---|---|
 | pretix, unverändert | 2026.10.2 | https://github.com/pretix/pretix/tree/v2026.10.2 |
-| Mai Express Design | 1.6.0 | `pretix-maiexpress-theme/` |
+| Mai Express Design | 1.7.0 | `pretix-maiexpress-theme/` |
 | PayPal (klassisch, ohne API) | 1.3.0 | `pretix-paypal-standard/` |
 
 ## Lizenz
@@ -36,3 +36,4 @@ Das Design wirkt nur beim Veranstalter mit dem Kürzel `maiexpress`.
 Seit 1.4.0 gibt es dort zusätzlich lesende API-Abfragen unter `app_checkout/` (Zahlungsarten, Gebühr, Zahlungsdaten einer Bestellung).
 Seit 1.5.0 kommen Wege für die Anmeldung aus der eigenen App dazu (`app_customers/`: anmelden, registrieren, Passwort).
 Seit 1.6.0 können Kunden Angaben zu Zusatzprodukten ohne Eintritt (z. B. Größe und Name auf dem Pulli) nach der Bestellung nicht mehr ändern.
+Seit 1.7.0 kommen Wege dazu, um die E-Mail-Adresse zu ändern und ein Passwort über einen Link festzulegen. Die Links in diesen Mails führen auf die Website (Einstellung `MAIEXPRESS_WEBSITE_URL`).
