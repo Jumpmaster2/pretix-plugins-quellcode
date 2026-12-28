@@ -130,8 +130,18 @@ class CheckoutViewSet(viewsets.ViewSet):
                 pay_url = eventreverse_absolute(request.event, 'presale:event.order.pay.change', kwargs={
                     'order': o.code, 'secret': o.secret,
                 })
-        return Response(dict(bank=bank, payUrl=pay_url, expiresAt=o.expires,
+        result = dict(bank=bank, payUrl=pay_url, expiresAt=o.expires,
                              can_modify_answers=o.can_modify_answers, modify_deadline=o.modify_deadline,
                              user_cancel_allowed=o.status == Order.STATUS_PENDING and o.payment_refund_sum == 0
                              and not o.payments.filter(state__in=['confirmed', 'pending']).exists()
-                             and o.user_cancel_fee == 0 and o.user_cancel_allowed))
+                             and o.user_cancel_fee == 0 and o.user_cancel_allowed)
+        if request.query_params.get('website') == '1':
+            result['websitePayUrl'] = None
+            try:
+                from pretix_paypal_standard.payment import website_start_url
+            except ImportError:
+                pass
+            else:
+                if o.status == Order.STATUS_PENDING and payment:
+                    result['websitePayUrl'] = website_start_url(payment)
+        return Response(result)

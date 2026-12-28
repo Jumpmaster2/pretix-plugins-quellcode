@@ -1,7 +1,7 @@
 # pretix-paypal-standard
 
 Eigenständiges Zahlungsplugin für **pretix 2026.9.1** (Laufzeit-Kompatibilitätsangabe
-`pretix>=2026.9.1`, Pluginversion 1.1.0). Es verwendet das klassische
+`pretix>=2026.9.1`, Pluginversion 1.4.0). Es verwendet das klassische
 PayPal Payments Standard mit Empfänger-E-Mail-Adresse und IPN. Client-ID,
 Secret oder sonstige API-Zugangsdaten werden nicht benötigt.
 
@@ -197,3 +197,39 @@ hier dieselben `select_for_update(of=OF_SELF)`-Mechanismen wie pretix. Ein
 Canceled_Reversal erfordert bewusst manuelle Abstimmung.
 
 Zusätzliche E-Mail-Adressen desselben PayPal-Kontos können in den Zahlungseinstellungen hinterlegt werden. PayPal kann die primäre Kontoadresse als IPN-Empfänger senden.
+
+
+## Website-Rückkehr (1.4.0)
+
+Andere Plugins können `pretix_paypal_standard.payment.website_start_url(payment)`
+für einen noch nicht gestarteten `paypal_standard`-Zahlungsversuch aufrufen.
+Die absolute URL enthält eine eigene signierte Referenz auf Veranstaltung und
+Zahlung. Sie ist vertraulich zu behandeln. Ohne konfiguriertes Website-Ziel
+oder bei ungeeignetem Zahlungsversuch liefert die Funktion `None`.
+Der GET-Aufruf startet die Zahlung direkt bei PayPal; die Veranstaltung muss
+veröffentlicht und die Bestellung nach den normalen pretix-Regeln zahlbar sein.
+
+Das Ziel kommt ausschließlich aus dem Django-Setting
+`PAYPAL_STANDARD_WEBSITE_ORDER_URLS` (Veranstalter-Slug → URL-Vorlage).
+Der Standard ist:
+
+```python
+PAYPAL_STANDARD_WEBSITE_ORDER_URLS = {
+    'maiexpress': 'https://maiexpress.de/mitglieder/bestellung/{event}/{code}',
+}
+```
+
+Ein leeres Dictionary deaktiviert die Funktion. Nur HTTPS-Ziele ohne
+Benutzerinformationen werden akzeptiert. `{event}` und `{code}` werden als
+URL-kodierte Werte eingesetzt. Request-Host, Query und Referer bestimmen das
+Ziel niemals. Bei fehlendem Ziel ist die Startansicht nicht verfügbar (404).
+
+Website-Starts speichern `website: True` in den Zahlungsinformationen.
+Spätere PayPal-Versuche derselben Bestellung erben diesen Vermerk, auch beim
+Start im Shop. Die Rückkehr führt dann sofort zur Website-Bestellseite mit
+`?zahlung=paypal`; die Website wartet selbst auf die IPN-Bestätigung.
+Ein Abbruch führt mit `?zahlung=abgebrochen` zurück (bei bereits bezahlter
+Zahlung mit `?zahlung=paypal`), ohne eine Shop-Nachricht zu hinterlassen.
+Ein nicht möglicher Start führt mit `?zahlung=nicht-moeglich` zurück und
+verändert keine Zahlungsdaten. Rückkehr und Abbruch bestätigen keine Zahlung.
+Ohne Website-Vermerk oder gültiges Ziel bleibt der bisherige Shop-Ablauf bestehen.

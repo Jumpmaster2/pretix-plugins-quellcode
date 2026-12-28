@@ -8,7 +8,7 @@ from pretix.presale.signals import global_html_head, question_form_fields_overri
 from pretix.presale.style import register_fonts
 
 ORGANIZER = 'maiexpress'
-VERSION = '1.7.0'
+VERSION = '1.8.0'
 
 
 # Gilt fuer alle Shopseiten des Organizers maiexpress (auch Kundenkonto und Anmeldung),

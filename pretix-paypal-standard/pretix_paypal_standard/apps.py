@@ -10,7 +10,7 @@ class PaypalStandardConfig(PluginConfig):
     class PretixPluginMeta:
         name = 'PayPal (klassisch, ohne API)'
         author = 'pretix-paypal-standard contributors'
-        version = '1.3.0'
+        version = '1.4.0'
         category = 'PAYMENT'
         compatibility = 'pretix>=2026.9.1'
         description = _('Accept payments using PayPal Payments Standard.')

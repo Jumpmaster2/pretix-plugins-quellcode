@@ -13,3 +13,8 @@ event_patterns = [
 # Browser callbacks are authenticated with their own signed capability.
 for entry in event_patterns:
     entry.pattern._require_live = False
+
+# Starting a payment requires the normal published-event access checks.
+event_patterns.append(
+    re_path(r'^paypal-standard/website/(?P<token>[^/]+)/$', views.website, name='website'),
+)

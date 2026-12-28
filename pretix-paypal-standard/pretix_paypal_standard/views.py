@@ -3,7 +3,7 @@ import json
 import logging
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 import requests
 from django.contrib import messages
@@ -16,12 +16,13 @@ from django.utils.timezone import now
 from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
+from pretix.base.payment import PaymentException
 from pretix.base.models import Order, OrderPayment, OrderRefund, Quota
 from pretix.helpers import OF_SELF
 from pretix.multidomain.urlreverse import eventreverse_absolute
 
 from .models import PayPalTransaction
-from .payment import BROWSER_SALT, IPN_SALT, PayPalStandard
+from .payment import BROWSER_SALT, IPN_SALT, WEBSITE_SALT, PayPalStandard, website_order_url
 
 logger = logging.getLogger(__name__)
 MAX_IPN_BODY_SIZE = 64 * 1024
@@ -64,9 +65,62 @@ def _status(payment):
     return 'pending'
 
 
+def _website_return(payment, result):
+    url = website_order_url(payment)
+    if not url:
+        return None
+    parts = urlsplit(url)
+    query = parts.query + ('&' if parts.query else '') + urlencode({'zahlung': result})
+    return urlunsplit(parts._replace(query=query))
+
+
+@require_GET
+def website(request, token, **kwargs):
+    try:
+        reference = signing.loads(token, salt=WEBSITE_SALT)
+        if (not isinstance(reference, list) or len(reference) != 2
+                or type(reference[0]) is not int or reference[0] != request.event.pk
+                or type(reference[1]) is not int):
+            raise signing.BadSignature('Wrong event or reference')
+        payment = OrderPayment.objects.get(pk=reference[1], order__event=request.event,
+                                           provider='paypal_standard')
+    except (signing.BadSignature, ValueError, TypeError, OrderPayment.DoesNotExist):
+        raise Http404
+    fallback = _website_return(payment, 'nicht-moeglich')
+    if not fallback:
+        raise Http404
+    destination = fallback
+    try:
+        with transaction.atomic():
+            order = Order.objects.select_for_update(of=OF_SELF).get(pk=payment.order_id)
+            payment = OrderPayment.objects.select_for_update(of=OF_SELF).get(pk=payment.pk)
+            payment.order = order
+            provider = payment.payment_provider
+            if (order.status in (Order.STATUS_PENDING, Order.STATUS_EXPIRED)
+                    and payment.state == OrderPayment.PAYMENT_STATE_CREATED
+                    and provider.is_enabled and provider.payment_is_valid_session(request)
+                    and order._can_be_paid() is True
+                    and not (order.payment_term_last and now() > order.payment_term_last)):
+                data = payment.info_data
+                data['website'] = True
+                payment.info_data = data
+                payment.process_initiated = True
+                payment.save(update_fields=['info', 'process_initiated'])
+                destination = provider.execute_payment(request, payment)
+    except PaymentException:
+        destination = fallback
+    response = redirect(destination)
+    response['Cache-Control'] = 'no-store'
+    response['Referrer-Policy'] = 'no-referrer'
+    return response
+
+
 @require_GET
 def success(request, token, **kwargs):
     payment = _browser_payment(request, token)
+    target = _website_return(payment, 'paypal') if payment.info_data.get('website') is True else None
+    if target:
+        return redirect(target)
     if _status(payment) != 'pending':
         return redirect(_order_url(payment))
     try:
@@ -93,12 +147,15 @@ def cancel(request, token, **kwargs):
     with transaction.atomic():
         Order.objects.select_for_update(of=OF_SELF).get(pk=payment.order_id)
         payment = OrderPayment.objects.select_for_update(of=OF_SELF).get(pk=payment.pk)
+        target = (_website_return(payment, 'paypal' if _status(payment) == 'paid' else 'abgebrochen')
+                  if payment.info_data.get('website') is True else None)
         if payment.state in (OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING):
             # No payment-failed mail for an intentional browser cancellation.
             payment.fail(send_mail=False)
             payment.order.log_action('pretix_paypal_standard.canceled', {'payment': payment.pk})
-            messages.info(request, _('You canceled the PayPal payment. You can try again or choose another payment method.'))
-    return redirect(_order_url(payment))
+            if not target:
+                messages.info(request, _('You canceled the PayPal payment. You can try again or choose another payment method.'))
+    return redirect(target or _order_url(payment))
 
 
 def _decode_ipn(raw):

@@ -1,9 +1,10 @@
 from collections import OrderedDict
 import re
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from uuid import uuid4
 
 from django import forms
+from django.conf import settings
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
@@ -17,6 +18,40 @@ from pretix.multidomain.urlreverse import eventreverse_absolute
 
 IPN_SALT = 'pretix_paypal_standard.ipn.v1'
 BROWSER_SALT = 'pretix_paypal_standard.browser.v1'
+WEBSITE_SALT = 'pretix_paypal_standard.website.v1'
+DEFAULT_WEBSITE_ORDER_URLS = {
+    'maiexpress': 'https://maiexpress.de/mitglieder/bestellung/{event}/{code}',
+}
+
+
+def website_order_url(payment):
+    mappings = getattr(settings, 'PAYPAL_STANDARD_WEBSITE_ORDER_URLS', DEFAULT_WEBSITE_ORDER_URLS)
+    if not isinstance(mappings, dict):
+        return None
+    template = mappings.get(payment.order.event.organizer.slug)
+    if not isinstance(template, str):
+        return None
+    try:
+        url = template.format(event=quote(payment.order.event.slug, safe=''),
+                              code=quote(payment.order.code, safe=''))
+        parsed = urlsplit(url)
+        if (parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None
+                or parsed.password is not None or any(c.isspace() or ord(c) < 32 for c in url)
+                or '\\' in url):
+            return None
+        parsed.port  # Reject invalid port specifications as unconfigured.
+    except (ValueError, KeyError, IndexError, AttributeError):
+        return None
+    return url
+
+
+def website_start_url(payment):
+    if (payment.provider != 'paypal_standard' or payment.state != OrderPayment.PAYMENT_STATE_CREATED
+            or not website_order_url(payment)):
+        return None
+    token = signing.dumps([payment.order.event_id, payment.pk], salt=WEBSITE_SALT)
+    return eventreverse_absolute(payment.order.event, 'plugins:pretix_paypal_standard:website',
+                                 kwargs={'token': token})
 
 
 def split_emails(value):
@@ -119,6 +154,11 @@ class PayPalStandard(BasePaymentProvider):
             if payment.state not in (OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING):
                 raise PaymentException(_('This payment attempt is no longer available.'))
             data = payment.info_data
+            if data.get('website') is not True:
+                for previous in payment.order.payments.filter(provider=self.identifier, pk__lt=payment.pk):
+                    if previous.info_data.get('website') is True:
+                        data['website'] = True
+                        break
             if 'invoice' not in data:
                 data['invoice'] = f'ps-{self.event.pk}-{payment.pk}-{uuid4().hex}'
             payment.info_data = data
