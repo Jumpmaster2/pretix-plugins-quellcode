@@ -1,3 +1,4 @@
+from . import __version__
 from django.dispatch import receiver
 from django.templatetags.static import static
 from django.utils.html import format_html
@@ -8,7 +9,7 @@ from pretix.presale.signals import global_html_head, question_form_fields_overri
 from pretix.presale.style import register_fonts
 
 ORGANIZER = 'maiexpress'
-VERSION = '1.8.0'
+VERSION = __version__
 
 
 # Gilt fuer alle Shopseiten des Organizers maiexpress (auch Kundenkonto und Anmeldung),

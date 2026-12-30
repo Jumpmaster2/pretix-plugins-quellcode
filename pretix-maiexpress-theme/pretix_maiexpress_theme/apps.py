@@ -1,3 +1,4 @@
+from . import __version__
 from pretix.base.plugins import PLUGIN_LEVEL_ORGANIZER, PluginConfig
 
 ORGANIZER = 'maiexpress'
@@ -10,7 +11,7 @@ class MaiexpressThemeApp(PluginConfig):
     class PretixPluginMeta:
         name = 'Mai Express Design'
         author = 'Mai Express'
-        version = '1.6.0'
+        version = __version__
         category = 'CUSTOMIZATION'
         # Auf Organizer-Ebene aktiv: gilt damit fuer alle (auch kuenftige) Veranstaltungen von maiexpress.
         level = PLUGIN_LEVEL_ORGANIZER
